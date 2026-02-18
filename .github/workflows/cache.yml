@@ -1,0 +1,27 @@
+name: cache-ci
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: cache-deps
+        id: cache-deps
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cache-275e9cd
+
+      - name: prime-cache-275e9cd
+        run: echo "Cache hit? ${{ steps.cache-deps.outputs.cache-hit }}"
+
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
